@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lightboxInfo = document.getElementById('lightbox-info');
     const lightboxBuyBtn = document.getElementById('lightbox-buy-btn');
     const lightboxSoldBadge = document.getElementById('lightbox-sold-badge');
+    const lightboxNotForSaleBadge = document.getElementById('lightbox-not-for-sale-badge');
     const closeBtn = document.querySelector('.lightbox .close');
 
     if (!lightbox || !lightboxImg) return;
@@ -17,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const size = img.getAttribute('data-size') || '';
             const baseUrl = img.getAttribute('data-base-url');
             const isSold = img.getAttribute('data-sold') === 'true';
+            const isNotForSale = img.getAttribute('data-not-for-sale') === 'true';
 
             lightboxImg.src = img.src;
             lightboxImg.alt = img.alt;
@@ -25,12 +27,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // SOLD OUTバッジの制御
             if (lightboxSoldBadge) {
-                lightboxSoldBadge.style.display = isSold ? 'inline-block' : 'none';
+                lightboxSoldBadge.style.display = isSold && !isNotForSale ? 'inline-block' : 'none';
+            }
+            if (lightboxNotForSaleBadge) {
+                lightboxNotForSaleBadge.style.display = isNotForSale ? 'inline-block' : 'none';
             }
 
             // 購入ボタンの制御
             if (lightboxBuyBtn) {
-                if (!isSold && baseUrl && baseUrl.trim() !== '') {
+                if (!isSold && !isNotForSale && baseUrl && baseUrl.trim() !== '') {
                     lightboxBuyBtn.href = baseUrl;
                     lightboxBuyBtn.style.display = 'inline-block';
                 } else {
